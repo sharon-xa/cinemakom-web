@@ -100,12 +100,19 @@ node tools/check.mjs
 
 ## Deploy
 
-1. Before each site upload, run `node tools/stamp.mjs` from the repository root. It updates the file list and content-based cache version in `sw.js`.
-2. Publish `index.html`, `manifest.webmanifest`, `sw.js`, and the `css/`, `js/`, `icons/`, and `fonts/` directories at the root of an HTTPS site. The README, screenshots, and development tools can stay out of the upload.
-3. Serve `index.html` for unknown navigation paths while serving static assets normally. Cloudflare Pages does this by default when the upload has no `404.html`. Enable gzip or Brotli if available.
+The live site deploys from Git. Pushing the `production` branch publishes [watch.cinemakom.com](https://watch.cinemakom.com/) through the Cloudflare Pages project `cinemakom-watch`, in the Cloudflare account that holds `cinemakom.com`. Every other branch you push gets a preview at `https://<branch>.cinemakom-watch.pages.dev`, so you can try a change on a phone or tablet before it goes live. The older `cinemakom.pages.dev` is in another Cloudflare account, isn't used, and isn't kept up to date.
 
-   The live site is the Cloudflare Pages project `cinemakom-web`, uploaded by hand (*Upload assets*) in the Cloudflare account that holds `cinemakom.com`, with `watch.cinemakom.com` as its custom domain. The older `cinemakom.pages.dev` is in another Cloudflare account, isn't used, and isn't kept up to date: `watch.cinemakom.com` is the web app's address.
-4. Open `/library` directly in a fresh browser window and refresh. Then check that a returning browser loads the updated interface.
+| Pages setting | Value |
+| --- | --- |
+| Production branch | `production` |
+| Build command | `node tools/stamp.mjs && mkdir -p dist && cp -r index.html manifest.webmanifest sw.js css js icons fonts dist/` |
+| Build output directory | `dist` |
+
+The build stamps `sw.js` with the file list and a content-based cache version, so returning visitors get the new interface. It publishes only the site files; the README, screenshots, and development tools stay out. Because the output has no `404.html`, Pages serves `index.html` for navigation paths such as `/library`.
+
+After a deploy, open `/library` directly in a fresh browser window and refresh. Then check that a returning browser loads the updated interface.
+
+To host a copy elsewhere, run the same build command, publish `dist/` at the root of an HTTPS site, and serve `index.html` for unknown navigation paths while serving static assets normally. Enable gzip or Brotli if available.
 
 ## Troubleshooting
 
@@ -113,7 +120,7 @@ node tools/check.mjs
 | --- | --- |
 | The site opens but the catalog is empty | Check whether Cinemana works on the same device and network. Use the live API checks to narrow down endpoint failures. |
 | Reloading a title returns a 404 | Check the host's navigation fallback. For local testing, use `tools/serve.py`. |
-| Returning visitors see an older interface | Run the stamp script after changing site files and upload the updated `sw.js` with those files. |
+| Returning visitors see an older interface | Check that the deployed `sw.js` has a new `VERSION`. On another host, run the build command before each upload. |
 | Favorites or progress are missing | Check the site address, browser profile, and storage permissions before clearing any data. |
 
 Bundled fonts are distributed under the [SIL Open Font License](fonts/licenses/).
