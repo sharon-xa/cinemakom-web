@@ -343,6 +343,7 @@ export function watch(firstId) {
     const want = intro ? 'intro' : next && d - at < 30 ? 'next' : '';
     if (want === offered && (want === '') === !offer.firstChild) return;
     offered = want;
+    el.classList.toggle('offering', !!want); // subtitles move above the button
     clear(offer);
     if (want === 'intro') offer.appendChild(h('button', { class: 'btn', onclick: () => seekTo(intro.end) }, t('skipIntro')));
     if (want === 'next') offer.appendChild(h('button', { class: 'btn primary', onclick: playNext }, icon('skip'), t('nextEpisode')));
@@ -401,11 +402,14 @@ export function watch(firstId) {
     const x = e.changedTouches[0].clientX, w = el.clientWidth;
     const twice = touched - tapAt < 300 && Math.abs(x - tapX) < 80;
     tapAt = touched; tapX = x;
+    // The tap is handled here. Without this, the click that follows it lands
+    // on whatever control the tap has just revealed under the finger.
+    if (e.cancelable) e.preventDefault();
     if (twice && x < w * 0.4) jump(-10);
     else if (twice && x > w * 0.6) jump(10);
     else if (el.classList.contains('idle') || video.paused) wake();
     else el.classList.add('idle');
-  }, { passive: true });
+  });
   el.addEventListener('click', e => { if (surface(e) && Date.now() - touched > 700) toggle(); });
   el.addEventListener('dblclick', e => { if (surface(e) && Date.now() - touched > 700) fullScreen(); });
   el.addEventListener('mousemove', () => { if (Date.now() - touched > 700) wake(); });

@@ -88,7 +88,7 @@ python -m pip install playwright
 python tools/check_browser.py
 ```
 
-The checks cover language focus, delayed navigation, search filters and scroll position, browser history, direct links, old bookmarks, and player cleanup.
+The checks cover language focus, delayed navigation, search filters and scroll position, browser history, direct links, old bookmarks, and player cleanup. They also play a short clip on emulated phones and tablets, with iPhone and iPad safe areas, to check taps on the player and that Skip intro, Next episode, subtitles, and the menus stay clear of each other and of the screen edges. The safe-area emulation needs a recent Chrome.
 
 ### Live API checks
 

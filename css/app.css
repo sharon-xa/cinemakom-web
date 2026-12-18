@@ -259,7 +259,7 @@ h1 + .segmented { margin: 16px 0 4px; }
 .loading .big { visibility: hidden; }
 .player-busy { position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-50%); visibility: hidden; pointer-events: none; }
 .loading .player-busy { visibility: visible; }
-.player-bottom { bottom: 0; padding: 8px 16px 12px; padding: 8px calc(16px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px)); }
+.player-bottom { z-index: 2; bottom: 0; padding: 8px 16px 12px; padding: 8px calc(16px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px)); }
 .time { font-size: 13px; font-variant-numeric: tabular-nums; min-width: 44px; text-align: center; }
 .seekbar { position: relative; flex: 1; height: 44px; margin: 0 12px; min-width: 60px; }
 .seekbar::before, .played, .buffered { content: ""; position: absolute; top: 20px; left: 0; height: 4px; border-radius: 2px; }
@@ -277,14 +277,16 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 
 .preview.on { visibility: visible; }
 .preview i { display: block; height: 68px; border-radius: 6px; background: var(--booth) no-repeat; }
 .preview span { display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 6px; background: var(--night); }
-.offer { position: absolute; bottom: 76px; right: 24px; }
+.offer { position: absolute; z-index: 2; bottom: 76px; right: 24px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); right: calc(24px + env(safe-area-inset-right, 0px)); }
 .offer .btn { background-color: var(--night); }
 .offer .btn.primary { background-color: var(--fill); }
-.cues { position: absolute; z-index: 1; left: 4%; right: 4%; bottom: 5%; text-align: center; pointer-events: none; font-weight: 600; line-height: 1.4; font-size: 20px; font-size: clamp(16px, 3.2vmax, 48px); color: #fff; text-shadow: 0 0 3px #000, 0 1px 3px #000, 0 0 6px #000; }
+.cues { position: absolute; z-index: 1; left: 4%; right: 4%; bottom: 5%; bottom: max(5%, calc(8px + env(safe-area-inset-bottom, 0px))); text-align: center; pointer-events: none; font-weight: 600; line-height: 1.4; font-size: 20px; font-size: clamp(16px, 3.2vmax, 48px); color: #fff; text-shadow: 0 0 3px #000, 0 1px 3px #000, 0 0 6px #000; }
 .cues.size-small { font-size: 16px; font-size: clamp(13px, 2.5vmax, 38px); }
 .cues.size-large { font-size: 26px; font-size: clamp(20px, 4vmax, 62px); }
 .cues p { white-space: pre-line; }
-.player:not(.idle) .cues { bottom: 80px; }
+.player:not(.idle) .cues { bottom: 80px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+/* Above Skip intro and Next episode while one is offered. */
+.player.offering .cues { bottom: 132px; bottom: calc(132px + env(safe-area-inset-bottom, 0px)); }
 .failure { position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-50%); pointer-events: none; }
 .failure > * { pointer-events: auto; background: var(--night); border-radius: 16px; padding: 24px; }
 .failure:not(:empty) ~ *, .player .failure:empty { pointer-events: none; }
@@ -336,9 +338,14 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 
 @media (max-width: 480px) {
   .player-mid { top: 48%; } .time { min-width: 38px; font-size: 12px; } .seekbar { margin: 0 8px; } .player-bottom { padding-left: 8px; padding-right: 8px; }
   .player-bottom .ctl { width: 40px; }
-  .player-chips { order: 3; flex: 1 0 100%; justify-content: center; margin-top: 8px; }
+  .player-chips { order: 3; flex: 1 0 100%; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+  .player-chips .chip { margin: 4px; }
 }
-@media (max-height: 430px) { .player:not(.idle) .cues { bottom: 64px; } .offer { bottom: 60px; } }
+@media (max-height: 430px) {
+  .player:not(.idle) .cues { bottom: 64px; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  .offer { bottom: 60px; bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
+  .player.offering .cues { bottom: 116px; bottom: calc(116px + env(safe-area-inset-bottom, 0px)); }
+}
 
 /* A mouse: hover looks, and arrows on rows. */
 @media (hover: hover) and (pointer: fine) {
