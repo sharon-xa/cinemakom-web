@@ -2,7 +2,7 @@
 
 Browse Cinemana, find a movie or series, and pick up where you left off in a browser. Cinemakom supports English and right-to-left Arabic on phones, tablets, computers, and TVs.
 
-**[Open Cinemakom](https://cinemakom.pages.dev/)** · [Run locally](#run-locally) · [Keyboard controls](#keyboard-controls) · [Deploy](#deploy)
+**[Open Cinemakom](https://watch.cinemakom.com/)** · [Get the apps](https://cinemakom.com/) · [Run locally](#run-locally) · [Keyboard controls](#keyboard-controls) · [Deploy](#deploy)
 
 > **Network requirement**
 >
@@ -46,7 +46,7 @@ On supported TVs, use the directional pad to move between controls, **OK** to se
 The frontend uses HTML, CSS, and JavaScript modules. You only need Git and Python 3 to clone and serve it. There is no build step, package installation, or account setup.
 
 ```sh
-git clone https://github.com/hussainhacko-svg/cinemakom-web.git
+git clone https://github.com/sharon-xa/cinemakom-web.git
 cd cinemakom-web
 python tools/serve.py
 ```
@@ -65,7 +65,7 @@ The browser requests catalog data, artwork, subtitles, and streams directly from
 - **Clearing site data** removes those records. If storage is unavailable, changes may last only for the current visit.
 - **The service worker** caches the interface, fonts, and icons. Watching videos still requires a connection to Cinemana.
 
-The web version omits downloads, styled ASS Arabic subtitles, subtitle timing adjustments, and the native app's **New episodes** row. It has no ratings or content filtering.
+The web version omits downloads, styled ASS Arabic subtitles, subtitle timing adjustments, and the native app's **New episodes** row. It has no ratings or content filtering. For those, get the apps for Android, Windows, Linux, and TVs at [cinemakom.com](https://cinemakom.com/).
 
 ## Development
 
@@ -102,7 +102,9 @@ node tools/check.mjs
 
 1. Before each site upload, run `node tools/stamp.mjs` from the repository root. It updates the file list and content-based cache version in `sw.js`.
 2. Publish `index.html`, `manifest.webmanifest`, `sw.js`, and the `css/`, `js/`, `icons/`, and `fonts/` directories at the root of an HTTPS site. The README, screenshots, and development tools can stay out of the upload.
-3. Serve `index.html` for unknown navigation paths while serving static assets normally. The current Cloudflare Pages project already handles this. Enable gzip or Brotli if available.
+3. Serve `index.html` for unknown navigation paths while serving static assets normally. Cloudflare Pages does this by default when the upload has no `404.html`. Enable gzip or Brotli if available.
+
+   The live site is the Cloudflare Pages project `cinemakom-web`, uploaded by hand (*Upload assets*) in the Cloudflare account that holds `cinemakom.com`, with `watch.cinemakom.com` as its custom domain. The older `cinemakom.pages.dev` is in another account and is only kept to redirect to `watch.cinemakom.com`.
 4. Open `/library` directly in a fresh browser window and refresh. Then check that a returning browser loads the updated interface.
 
 ## Troubleshooting
