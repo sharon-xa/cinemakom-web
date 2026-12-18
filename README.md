@@ -104,7 +104,7 @@ node tools/check.mjs
 2. Publish `index.html`, `manifest.webmanifest`, `sw.js`, and the `css/`, `js/`, `icons/`, and `fonts/` directories at the root of an HTTPS site. The README, screenshots, and development tools can stay out of the upload.
 3. Serve `index.html` for unknown navigation paths while serving static assets normally. Cloudflare Pages does this by default when the upload has no `404.html`. Enable gzip or Brotli if available.
 
-   The live site is the Cloudflare Pages project `cinemakom-web`, uploaded by hand (*Upload assets*) in the Cloudflare account that holds `cinemakom.com`, with `watch.cinemakom.com` as its custom domain. The older `cinemakom.pages.dev` is in another account and is only kept to redirect to `watch.cinemakom.com`.
+   The live site is the Cloudflare Pages project `cinemakom-web`, uploaded by hand (*Upload assets*) in the Cloudflare account that holds `cinemakom.com`, with `watch.cinemakom.com` as its custom domain. The older `cinemakom.pages.dev` is in another Cloudflare account, isn't used, and isn't kept up to date: `watch.cinemakom.com` is the web app's address.
 4. Open `/library` directly in a fresh browser window and refresh. Then check that a returning browser loads the updated interface.
 
 ## Troubleshooting
