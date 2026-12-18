@@ -90,6 +90,19 @@ python tools/check_browser.py
 
 The checks cover language focus, delayed navigation, search filters and scroll position, browser history, direct links, old bookmarks, and player cleanup. They also play a short clip on emulated phones and tablets, with iPhone and iPad safe areas, to check taps on the player and that Skip intro, Next episode, subtitles, and the menus stay clear of each other and of the screen edges. The safe-area emulation needs a recent Chrome.
 
+### Phone and tablet checks
+
+For a full pass over the player before a release, or after changing it, run the device checks. They also need [ffmpeg](https://ffmpeg.org/) the first time, to make the test videos.
+
+```sh
+python tools/check_devices.py
+python tools/check_devices.py touch   # only the checks whose names include "touch"
+```
+
+The run takes about 10 minutes. It emulates ten devices, from a 320-pixel iPhone SE to a 13-inch iPad Pro and Android phones and tablets, in portrait and landscape, in English and Arabic. Taps, double taps, and seek-bar drags are real touch events. The checks cover the layout of every control, subtitles, Skip intro and Next episode, full screen, rotation, the player menus, falling back to another server or a lower quality, autoplay rules, resuming, the next episode, and saving progress. Test videos and screenshots go to `tools/.devices/`, which Git ignores.
+
+Chrome can't stand in for Safari. Test on an iPhone and an iPad too, for example with a branch preview link.
+
 ### Live API checks
 
 On a network that reaches Cinemana, use a recent Node.js release with built-in `fetch` to check the live endpoints.
